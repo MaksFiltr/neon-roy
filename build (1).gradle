@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.kubiks.blockpuzzle'
+    compileSdk 35
+
+    defaultConfig {
+        // Уникальное имя приложения в RuStore. Можно заменить на своё, например ru.твойник.kubiks
+        applicationId "ru.kubiks.blockpuzzle"
+        minSdk 23
+        targetSdk 35
+        // При каждом обновлении в RuStore увеличивай versionCode на 1
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'com.yandex.android:mobileads:8.6.0'
+    implementation 'io.appmetrica.analytics:analytics:8.6.0'
+}
